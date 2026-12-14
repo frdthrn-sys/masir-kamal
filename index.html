@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b35">
+<meta name="description" content="همراه شخصی برای معرفت، بندگی و خودسازی">
+<link rel="manifest" href="manifest.webmanifest">
+<title>مسیر کمال</title>
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--ink:#20312c;--muted:#6b7b73;--green:#1e5548;--soft:#e7f0e9;--gold:#c69b48;--line:#e3e9e3;--danger:#a34b43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.8}
+header{background:linear-gradient(135deg,#173b35,#286252);color:white;padding:24px 18px 20px;border-radius:0 0 24px 24px}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:23px;margin:0}header p{margin:7px 0 0;color:#d8e7df;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}
+.tabs button{border:1px solid var(--line);background:white;color:var(--muted);padding:10px 4px;border-radius:13px;font-size:12px}
+.tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #1a352408}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.big{font-size:27px;font-weight:bold;color:var(--green)}.progress{height:9px;background:#edf1ed;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--green);width:0;border-radius:20px}
+button,.btn{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:white;font:inherit;font-size:13px}
+button.secondary{background:var(--soft);color:var(--green)}button.ghost{background:#f3f5f2;color:var(--ink);border:1px solid var(--line)}
+button.danger{background:#f8eae8;color:var(--danger)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task input{width:19px;height:19px;margin-top:5px;accent-color:var(--green)}
+label{font-size:13px}input[type=text],input[type=date],textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink);font:inherit;font-size:13px;margin:5px 0 12px}
+textarea{min-height:90px;resize:vertical}
+.field{margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--soft);border-radius:14px;padding:12px}.stat b{font-size:20px;color:var(--green);display:block}
+.lesson{padding:12px;border:1px solid var(--line);border-radius:13px;margin:8px 0}
+.lesson small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:20px 0}
+.notice{background:#fff8e8;border:1px solid #f0dfb8;border-radius:13px;padding:12px;font-size:12px;color:#66522a}
+@media(min-width:600px){.tabs{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><h1>مسیر کمال</h1><p>همراه روزانه معرفت، بندگی و خودسازی</p></div><div style="font-size:28px">✦</div></div>
+</header>
+<main>
+ <div class="tabs">
+  <button class="active" data-tab="home">امروز</button>
+  <button data-tab="study">مطالعه</button>
+  <button data-tab="review">محاسبه نفس</button>
+  <button data-tab="progress">پیشرفت</button>
+  <button data-tab="notes">یادداشت‌ها</button>
+ </div>
+
+ <section id="home" class="panel active">
+  <div class="card">
+   <div class="row"><div><h2>برنامه امروز</h2><div class="muted" id="today"></div></div><div class="big" id="todayPct">۰٪</div></div>
+   <div class="progress"><span id="todayBar"></span></div>
+   <div class="muted" id="taskCount">۰ از ۰ فعالیت انجام شده</div>
+  </div>
+  <div class="card">
+   <h2>فعالیت‌های پیشنهادی روزانه</h2>
+   <div id="tasks"></div>
+   <button class="secondary" id="resetTasks">بازنشانی تیک‌های امروز</button>
+  </div>
+  <div class="card">
+   <h2>تمرکز معرفتی این دوره</h2>
+   <div class="lesson"><b>مرحله اول: بنیان‌شناسی</b><br><small>انسان‌شناسی، معرفت‌شناسی، هدف آفرینش و توحید</small></div>
+   <div class="notice">برنامه پیشنهادی است؛ واجبات، سلامت، خواب کافی، کار و حقوق دیگران بر هر برنامه مستحبی مقدم‌اند.</div>
+  </div>
+ </section>
+
+ <section id="study" class="panel">
+  <div class="card">
+   <h2>نقشه راه ۹۰ روزه</h2>
+   <div class="lesson"><b>روزهای ۱ تا ۳۰ · بنیان‌شناسی</b><br><small>حقیقت انسان، فطرت، عقل و معرفت، هدف خلقت، اثبات وجود خدا و توحید</small></div>
+   <div class="lesson"><b>روزهای ۳۱ تا ۶۰ · شناخت راه هدایت</b><br><small>عدل، اختیار، وحی، نبوت، قرآن، امامت، ولایت و معاد</small></div>
+   <div class="lesson"><b>روزهای ۶۱ تا ۹۰ · بندگی و تهذیب</b><br><small>عبادت، اخلاص، توبه، مراقبه، اخلاق و مقامات قلبی</small></div>
+  </div>
+  <div class="card">
+   <h2>ثبت جلسه مطالعه</h2>
+   <div class="field"><label>موضوع مطالعه</label><input id="studyTopic" type="text" placeholder="مثلاً: هدف آفرینش"></div>
+   <div class="field"><label>منبع</label><input id="studySource" type="text" placeholder="نام کتاب، جلد، صفحه یا لینک"></div>
+   <div class="field"><label>مدت مطالعه (دقیقه)</label><input id="studyMinutes" type="text" inputmode="numeric" placeholder="مثلاً ۴۵"></div>
+   <div class="field"><label>خلاصه و پرسش‌های من</label><textarea id="studySummary" placeholder="چه فهمیدم؟ چه چیزی هنوز برایم روشن نیست؟"></textarea></div>
+   <button id="saveStudy">ذخیره جلسه</button>
+  </div>
+  <div class="card"><h2>جلسه‌های ثبت‌شده</h2><div id="studyList" class="muted">هنوز جلسه‌ای ثبت نشده است.</div></div>
+ </section>
+
+ <section id="review" class="panel">
+  <div class="card">
+   <h2>محاسبه نفس شبانه</h2>
+   <p class="muted">با صداقت و بدون سرزنش افراطی؛ هدف شناخت و اصلاح است، نه امتیازسازی یا قضاوت درباره ارزش معنوی خودت.</p>
+   <label>امروز در انجام وظایف و مسئولیت‌هایم چگونه بودم؟</label><select id="duty"><option value="3">خوب و مسئولانه</option><option value="2">نسبتاً خوب</option><option value="1">نیازمند اصلاح</option><option value="0">کوتاهی جدی داشتم</option></select>
+   <label>امروز کدام رفتار اخلاقی را بهتر رعایت کردم؟</label><textarea id="good" placeholder="مثلاً کنترل خشم، صداقت، کمک به دیگران..."></textarea>
+   <label>کجا نیاز به اصلاح دارم و علتش چه بود؟</label><textarea id="improve" placeholder="رفتار، علت، و قدم جبرانی فردا..."></textarea>
+   <label>فردا یک تصمیم مشخص من</label><input id="tomorrow" type="text" placeholder="مثلاً پیش از پاسخ، چند ثانیه مکث می‌کنم">
+   <button id="saveReview">ثبت محاسبه نفس</button>
+  </div>
+  <div class="card"><h2>سوابق محاسبه نفس</h2><div id="reviewList" class="muted">هنوز گزارشی ثبت نشده است.</div></div>
+ </section>
+
+ <section id="progress" class="panel">
+  <div class="card">
+   <h2>نمای کلی مسیر</h2>
+   <div class="grid">
+    <div class="stat"><b id="totalStudy">۰</b><span class="muted">دقیقه مطالعه ثبت‌شده</span></div>
+    <div class="stat"><b id="studySessions">۰</b><span class="muted">جلسه مطالعه</span></div>
+    <div class="stat"><b id="reviews">۰</b><span class="muted">محاسبه نفس</span></div>
+    <div class="stat"><b id="daysActive">۰</b><span class="muted">روز دارای فعالیت</span></div>
+   </div>
+   <p class="muted">این شاخص‌ها میزان ثبت فعالیت‌اند، نه معیار قطعی قرب الهی یا ارزش انسان.</p>
+  </div>
+  <div class="card">
+   <h2>خودارزیابی هفتگی</h2>
+   <p class="muted">از ۱ تا ۵ به وضعیت این هفته نمره بده؛ این فقط ابزار بازتاب شخصی است.</p>
+   <div id="ratings"></div>
+   <label>مهم‌ترین آموخته یا تغییر این هفته</label><textarea id="weeklyNote"></textarea>
+   <button id="saveWeekly">ثبت ارزیابی هفتگی</button>
+   <div id="weeklyHistory" class="muted" style="margin-top:12px"></div>
+  </div>
+ </section>
+
+ <section id="notes" class="panel">
+  <div class="card">
+   <h2>دفتر معرفت و پرسش‌ها</h2>
+   <label>عنوان</label><input id="noteTitle" type="text" placeholder="عنوان یادداشت">
+   <label>متن یادداشت</label><textarea id="noteBody" placeholder="آیه، پرسش، تأمل، نتیجه یا نکته‌ای که می‌خواهی پیگیری کنی..."></textarea>
+   <button id="saveNote">ذخیره یادداشت</button>
+  </div>
+  <div class="card"><h2>یادداشت‌های من</h2><div id="noteList" class="muted">هنوز یادداشتی ثبت نشده است.</div></div>
+  <div class="card">
+   <h2>پشتیبان‌گیری و بازیابی</h2>
+   <p class="muted">اطلاعات در حافظه همین مرورگر و روی همین دستگاه نگهداری می‌شوند. برای جلوگیری از ازدست‌رفتن اطلاعات، مرتب خروجی بگیر.</p>
+   <div class="row"><button id="exportData">خروجی پشتیبان</button><button class="secondary" id="importBtn">بازیابی پشتیبان</button></div>
+   <input id="importFile" type="file" accept="application/json" hidden>
+   <button class="danger" id="clearData" style="margin-top:12px">حذف همه اطلاعات این دستگاه</button>
+  </div>
+ </section>
+ <footer>نسخه آغازین مسیر کمال · داده‌ها به‌صورت محلی در مرورگر ذخیره می‌شوند.</footer>
+</main>
+<script>
+const KEY='masir-kamal-v1';
+const defaultTasks=[
+ ['عبادت','نمازهای واجب در وقت و با توجه'],
+ ['قرآن','تلاوت قرآن و تدبر در آیات'],
+ ['معرفت','مطالعه عمیق درس روز'],
+ ['پژوهش','بررسی منبع، روایت یا دیدگاه علمی'],
+ ['اخلاق','تمرین یک فضیلت و مراقبت از رفتار'],
+ ['سلامت','پیاده‌روی، حرکت یا ورزش متناسب'],
+ ['خدمت','یک کار خیر یا انجام مسئولیت'],
+ ['بازبینی','محاسبه نفس و برنامه فردا']
+];
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{tasks:{},studies:[],reviews:[],notes:[],weekly:[]}}catch(e){return {tasks:{},studies:[],reviews:[],notes:[],weekly:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function dayKey(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fa(n){return Number(n||0).toLocaleString('fa-IR')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');renderAll()});
+function renderTasks(){let k=dayKey();data.tasks[k]??={};let done=0;document.getElementById('tasks').innerHTML=defaultTasks.map((t,i)=>{let c=!!data.tasks[k][i];if(c)done++;return `<div class="task"><input type="checkbox" data-task="${i}" ${c?'checked':''}><label><b>${t[0]}</b><br><span class="muted">${t[1]}</span></label></div>`}).join('');document.querySelectorAll('[data-task]').forEach(el=>el.onchange=()=>{data.tasks[k][el.dataset.task]=el.checked;localStorage.setItem(KEY,JSON.stringify(data));renderTasks();renderProgress()});let pct=Math.round(done/defaultTasks.length*100);document.getElementById('todayPct').textContent=fa(pct)+'٪';document.getElementById('todayBar').style.width=pct+'%';document.getElementById('taskCount').textContent=fa(done)+' از '+fa(defaultTasks.length)+' فعالیت انجام شده';document.getElementById('today').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+document.getElementById('resetTasks').onclick=()=>{if(confirm('تیک‌های امروز بازنشانی شوند؟')){data.tasks[dayKey()]={};save()}};
+document.getElementById('saveStudy').onclick=()=>{let topic=document.getElementById('studyTopic').value.trim();if(!topic){alert('موضوع مطالعه را وارد کن.');return}data.studies.unshift({date:dayKey(),topic,source:document.getElementById('studySource').value,minutes:Math.max(0,parseInt(document.getElementById('studyMinutes').value)||0),summary:document.getElementById('studySummary').value});['studyTopic','studySource','studyMinutes','studySummary'].forEach(id=>document.getElementById(id).value='');save()};
+document.getElementById('saveReview').onclick=()=>{data.reviews.unshift({date:dayKey(),duty:document.getElementById('duty').value,good:document.getElementById('good').value,improve:document.getElementById('improve').value,tomorrow:document.getElementById('tomorrow').value});['good','improve','tomorrow'].forEach(id=>document.getElementById(id).value='');save()};
+document.getElementById('saveNote').onclick=()=>{let title=document.getElementById('noteTitle').value.trim(),body=document.getElementById('noteBody').value.trim();if(!title&&!body){alert('یادداشت خالی است.');return}data.notes.unshift({date:dayKey(),title,body});document.getElementById('noteTitle').value='';document.getElementById('noteBody').value='';save()};
+const ratingNames=['پایبندی به مسئولیت‌ها','کیفیت توجه و عبادت','یادگیری و فهم عمیق','راست‌گویی و مراقبت اخلاقی','سلامت و تعادل زندگی'];
+document.getElementById('ratings').innerHTML=ratingNames.map((x,i)=>`<div class="field"><label>${x}</label><select id="rate${i}"><option value="1">۱ · نیازمند توجه</option><option value="2">۲</option><option value="3" selected>۳ · متوسط</option><option value="4">۴</option><option value="5">۵ · خوب</option></select></div>`).join('');
+document.getElementById('saveWeekly').onclick=()=>{data.weekly.unshift({date:dayKey(),ratings:ratingNames.map((_,i)=>document.getElementById('rate'+i).value),note:document.getElementById('weeklyNote').value});document.getElementById('weeklyNote').value='';save()};
+function renderAll(){renderTasks();document.getElementById('studyList').innerHTML=data.studies.length?data.studies.map(x=>`<div class="lesson"><b>${esc(x.topic)}</b> <small>· ${esc(x.date)} · ${fa(x.minutes)} دقیقه</small><p class="muted">${esc(x.source)}</p><div>${esc(x.summary)}</div></div>`).join(''):'هنوز جلسه‌ای ثبت نشده است.';document.getElementById('reviewList').innerHTML=data.reviews.length?data.reviews.map(x=>`<div class="lesson"><b>${esc(x.date)}</b><p>${esc(x.good)}</p><p class="muted">زمینه اصلاح: ${esc(x.improve)}</p><p class="muted">تصمیم فردا: ${esc(x.tomorrow)}</p></div>`).join(''):'هنوز گزارشی ثبت نشده است.';document.getElementById('noteList').innerHTML=data.notes.length?data.notes.map(x=>`<div class="lesson"><b>${esc(x.title||'یادداشت')} · <small>${esc(x.date)}</small></b><p>${esc(x.body)}</p></div>`).join(''):'هنوز یادداشتی ثبت نشده است.';document.getElementById('weeklyHistory').innerHTML=data.weekly.map(x=>`<div class="lesson"><b>${esc(x.date)}</b><p class="muted">امتیازهای خودارزیابی: ${x.ratings.map(fa).join('، ')}</p>${esc(x.note)}</div>`).join('');renderProgress()}
+function renderProgress(){let mins=data.studies.reduce((a,x)=>a+(x.minutes||0),0);document.getElementById('totalStudy').textContent=fa(mins);document.getElementById('studySessions').textContent=fa(data.studies.length);document.getElementById('reviews').textContent=fa(data.reviews.length);let days=new Set([...Object.keys(data.tasks).filter(k=>Object.values(data.tasks[k]).some(Boolean)),...data.studies.map(x=>x.date),...data.reviews.map(x=>x.date)]);document.getElementById('daysActive').textContent=fa(days.size)}
+document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='masir-kamal-backup-'+dayKey()+'.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.studies)||!Array.isArray(obj.notes))throw 0;if(confirm('اطلاعات فعلی با پشتیبان جایگزین شود؟')){data=obj;save();alert('بازیابی انجام شد.')}}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
+document.getElementById('clearData').onclick=()=>{if(confirm('همه اطلاعات این برنامه از این مرورگر حذف شود؟ ابتدا پشتیبان بگیر.')){localStorage.removeItem(KEY);data=load();save()}};
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
